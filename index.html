@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradePro Tools | Premium EAs & Indicators for MT4/MT5</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .gradient-bg { background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%); }
+        .card-glow:hover { box-shadow: 0 0 30px rgba(59, 130, 246, 0.3); }
+        .gold-gradient { background: linear-gradient(135deg, #f59e0b, #fbbf24, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .pulse-btn { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); } 50% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); } }
+        .chart-line { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: dash 3s ease-in-out forwards; }
+        @keyframes dash { to { stroke-dashoffset: 0; } }
+        .float { animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    </style>
+</head>
+<body class="bg-slate-900 text-white">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-slate-900/95 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-chart-line text-blue-500 text-2xl"></i>
+                    <span class="text-xl font-bold">Trade<span class="text-blue-500">Pro</span> Tools</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="hover:text-blue-400 transition">Home</a>
+                    <a href="#products" class="hover:text-blue-400 transition">Products</a>
+                    <a href="#features" class="hover:text-blue-400 transition">Features</a>
+                    <a href="#pricing" class="hover:text-blue-400 transition">Pricing</a>
+                    <a href="#testimonials" class="hover:text-blue-400 transition">Reviews</a>
+                    <a href="#contact" class="hover:text-blue-400 transition">Contact</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="openCart()" class="relative">
+                        <i class="fas fa-shopping-cart text-xl hover:text-blue-400 transition"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-blue-500 text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                    <button class="md:hidden" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-800 border-t border-slate-700">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#home" class="block hover:text-blue-400">Home</a>
+                <a href="#products" class="block hover:text-blue-400">Products</a>
+                <a href="#features" class="block hover:text-blue-400">Features</a>
+                <a href="#pricing" class="block hover:text-blue-400">Pricing</a>
+                <a href="#testimonials" class="block hover:text-blue-400">Reviews</a>
+                <a href="#contact" class="block hover:text-blue-400">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg min-h-screen flex items-center pt-16 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <svg class="w-full h-full" viewBox="0 0 1200 600">
+                <path class="chart-line" d="M0,300 Q150,250 300,280 T600,200 T900,250 T1200,180" stroke="#3b82f6" stroke-width="3" fill="none"/>
+                <path class="chart-line" d="M0,350 Q150,300 300,320 T600,280 T900,300 T1200,250" stroke="#10b981" stroke-width="2" fill="none" style="animation-delay: 0.5s"/>
+            </svg>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="inline-flex items-center bg-blue-500/20 border border-blue-500/30 rounded-full px-4 py-2 mb-6">
+                        <i class="fas fa-star text-yellow-400 mr-2"></i>
+                        <span class="text-sm">Trusted by 10,000+ Traders Worldwide</span>
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                        Professional <span class="gold-gradient">Trading Tools</span> for Maximum Profits
+                    </h1>
+                    <p class="text-xl text-slate-300 mb-8">
+                        Unlock the power of automated trading with our premium Expert Advisors and custom indicators. Built by traders, for traders.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#products" class="pulse-btn bg-blue-600 hover:bg-blue-700 px-8 py-4 rounded-lg font-semibold text-center transition transform hover:scale-105">
+                            <i class="fas fa-rocket mr-2"></i>Explore Products
+                        </a>
+                        <a href="#demo" class="border border-slate-500 hover:border-blue-500 px-8 py-4 rounded-lg font-semibold text-center transition">
+                            <i class="fas fa-play mr-2"></i>Watch Demo
+                        </a>
+                    </div>
+                    <div class="flex items-center gap-8 mt-10">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-blue-400">50+</div>
+                            <div class="text-sm text-slate-400">Products</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-green-400">98%</div>
+                            <div class="text-sm text-slate-400">Success Rate</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-yellow-400">24/7</div>
+                            <div class="text-sm text-slate-400">Support</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden md:block float">
+                    <div class="bg-slate-800/50 backdrop-blur-lg rounded-2xl p-6 border border-slate-700">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-slate-400">Live Performance</span>
+                            <span class="text-green-400"><i class="fas fa-circle text-xs mr-1"></i>Active</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center p-3 bg-slate-700/50 rounded-lg">
+                                <span>EUR/USD</span>
+                                <span class="text-green-400">+2.45%</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-slate-700/50 rounded-lg">
+                                <span>GBP/JPY</span>
+                                <span class="text-green-400">+1.82%</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-slate-700/50 rounded-lg">
+                                <span>XAU/USD</span>
+                                <span class="text-green-400">+3.67%</span>
+                            </div>
+                            <div class="bg-gradient-to-r from-green-500/20 to-blue-500/20 p-4 rounded-lg border border-green-500/30">
+                                <div class="text-sm text-slate-400">Total Profit This Month</div>
+                                <div class="text-2xl font-bold text-green-400">+$12,847.50</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-20 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Our <span class="text-blue-500">Premium</span> Products</h2>
+                <p class="text-slate-400 text-lg max-w-2xl mx-auto">Choose from our collection of battle-tested Expert Advisors and precision indicators</p>
+            </div>
+            
+            <!-- Product Tabs -->
+            <div class="flex justify-center mb-12">
+                <div class="bg-slate-800 rounded-full p-1 inline-flex">
+                    <button onclick="filterProducts('all')" class="product-tab active px-6 py-2 rounded-full transition" data-tab="all">All Products</button>
+                    <button onclick="filterProducts('ea')" class="product-tab px-6 py-2 rounded-full transition" data-tab="ea">Expert Advisors</button>
+                    <button onclick="filterProducts('indicator')" class="product-tab px-6 py-2 rounded-full transition" data-tab="indicator">Indicators</button>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="products-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 1 - EA -->
+                <div class="product-card card-glow bg-slate-800 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2" data-type="ea">
+                    <div class="relative">
+                        <div class="bg-gradient-to-br from-blue-600 to-purple-600 h-48 flex items-center justify-center">
+                            <i class="fas fa-robot text-6xl text-white/80"></i>
+                        </div>
+                        <span class="absolute top-4 right-4 bg-yellow-500 text-black text-xs font-bold px-3 py-1 rounded-full">BESTSELLER</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="bg-blue-500/20 text-blue-400 text-xs px-2 py-1 rounded">MT4/MT5</span>
+                            <span class="bg-green-500/20 text-green-400 text-xs px-2 py-1 rounded">EA</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Gold Scalper Pro EA</h3>
+                        <p class="text-slate-400 text-sm mb-4">Advanced scalping EA for XAU/USD with smart risk management and high win rate.</p>
+                        <div class="flex items-center gap-1 mb-4">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <span class="text-sm text-slate-400 ml-2">(247 reviews)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-slate-400 line-through text-sm">$399</span>
+                                <span class="text-2xl font-bold text-white ml-2">$199</span>
+                            </div>
+                            <button onclick="addToCart('Gold Scalper Pro EA', 199)" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition">
+                                <i class="fas fa-cart-plus mr-1"></i>Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 - EA -->
+                <div class="product-card card-glow bg-slate-800 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2" data-type="ea">
+                    <div class="relative">
+                        <div class="bg-gradient-to-br from-green-600 to-teal-600 h-48 flex items-center justify-center">
+                            <i class="fas fa-brain text-6xl text-white/80"></i>
+                        </div>
+                        <span class="absolute top-4 right-4 bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full">NEW</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="bg-blue-500/20 text-blue-400 text-xs px-2 py-1 rounded">MT4/MT5</span>
+                            <span class="bg-green-500/20 text-green-400 text-xs px-2 py-1 rounded">EA</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">AI Neural Trader EA</h3>
+                        <p class="text-slate-400 text-sm mb-4">Machine learning powered EA that adapts to market conditions automatically.</p>
+                        <div class="flex items-center gap-1 mb-4">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star-half-alt text-yellow-400"></i>
+                            <span class="text-sm text-slate-400 ml-2">(183 reviews)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-slate-400 line-through text-sm">$599</span>
+                                <span class="text-2xl font-bold text-white ml-2">$349</span>
+                            </div>
+                            <button onclick="addToCart('AI Neural Trader EA', 349)" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition">
+                                <i class="fas fa-cart-plus mr-1"></i>Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 - Indicator -->
+                <div class="product-card card-glow bg-slate-800 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2" data-type="indicator">
+                    <div class="relative">
+                        <div class="bg-gradient-to-br from-orange-600 to-red-600 h-48 flex items-center justify-center">
+                            <i class="fas fa-signal text-6xl text-white/80"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="bg-blue-500/20 text-blue-400 text-xs px-2 py-1 rounded">MT4/MT5</span>
+                            <span class="bg-orange-500/20 text-orange-400 text-xs px-2 py-1 rounded">Indicator</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Smart Money Concepts</h3>
+                        <p class="text-slate-400 text-sm mb-4">Advanced SMC indicator with order blocks, liquidity zones, and break of structure.</p>
+                        <div class="flex items-center gap-1 mb-4">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <span class="text-sm text-slate-400 ml-2">(412 reviews)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-slate-400 line-through text-sm">$149</span>
+                                <span class="text-2xl font-bold text-white ml-2">$79</span>
+                            </div>
+                            <button onclick="addToCart('Smart Money Concepts', 79)" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition">
+                                <i class="fas fa-cart-plus mr-1"></i>Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 - Indicator -->
+                <div class="product-card card-glow bg-slate-800 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2" data-type="indicator">
+                    <div class="relative">
+                        <div class="bg-gradient-to-br from-pink-600 to-purple-600 h-48 flex items-center justify-center">
+                            <i class="fas fa-crosshairs text-6xl text-white/80"></i>
+                        </div>
+                        <span class="absolute top-4 right-4 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full">HOT</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="bg-blue-500/20 text-blue-400 text-xs px-2 py-1 rounded">MT4/MT5</span>
+                            <span class="bg-orange-500/20 text-orange-400 text-xs px-2 py-1 rounded">Indicator</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Sniper Entry Pro</h3>
+                        <p class="text-slate-400 text-sm mb-4">Precision entry indicator with buy/sell signals and take profit levels.</p>
+                        <div class="flex items-center gap-1 mb-4">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <span class="text-sm text-slate-400 ml-2">(328 reviews)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-slate-400 line-through text-sm">$199</span>
+                                <span class="text-2xl font-bold text-white ml-2">$99</span>
+                            </div>
+                            <button onclick="addToCart('Sniper Entry Pro', 99)" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition">
+                                <i class="fas fa-cart-plus mr-1"></i>Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 - EA -->
+                <div class="product-card card-glow bg-slate-800 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2" data-type="ea">
+                    <div class="relative">
+                        <div class="bg-gradient-to-br from-cyan-600 to-blue-600 h-48 flex items-center justify-center">
+                            <i class="fas fa-chart-area text-6xl text-white/80"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="bg-blue-500/20 text-blue-400 text-xs px-2 py-1 rounded">MT4/MT5</span>
+                            <span class="bg-green-500/20 text-green-400 text-xs px-2 py-1 rounded">EA</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Trend Master EA</h3>
+                        <p class="text-slate-400 text-sm mb-4">Follow the trend with this powerful EA that catches major market moves.</p>
+                        <div class="flex items-center gap-1 mb-4">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star-half-alt text-yellow-400"></i>
+                            <span class="text-sm text-slate-400 ml-2">(156 reviews)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-slate-400 line-through text-sm">$299</span>
+                                <span class="text-2xl font-bold text-white ml-2">$149</span>
+                            </div>
+                            <button onclick="addToCart('Trend Master EA', 149)" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition">
+                                <i class="fas fa-cart-plus mr-1"></i>Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 - Indicator -->
+                <div class="product-card card-glow bg-slate-800 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2" data-type="indicator">
+                    <div class="relative">
+                        <div class="bg-gradient-to-br from-yellow-600 to-orange-600 h-48 flex items-center justify-center">
+                            <i class="fas fa-layer-group text-6xl text-white/80"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="bg-blue-500/20 text-blue-400 text-xs px-2 py-1 rounded">MT4/MT5</span>
+                            <span class="bg-orange-500/20 text-orange-400 text-xs px-2 py-1 rounded">Indicator</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Supply & Demand Zones</h3>
+                        <p class="text-slate-400 text-sm mb-4">Auto-draw supply and demand zones with strength ratings and alerts.</p>
+                        <div class="flex items-center gap-1 mb-4">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <span class="text-sm text-slate-400 ml-2">(289 reviews)</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-slate-400 line-through text-sm">$129</span>
+                                <span class="text-2xl font-bold text-white ml-2">$69</span>
+                            </div>
+                            <button onclick="addToCart('Supply & Demand Zones', 69)" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition">
+                                <i class="fas fa-cart-plus mr-1"></i>Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <button class="border border-blue-500 text-blue-400 hover:bg-blue-500 hover:text-white px-8 py-3 rounded-lg transition">
+                    View All Products <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-slate-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Why Choose <span class="text-blue-500">Our Tools?</span></h2>
+                <p class="text-slate-400 text-lg max-w-2xl mx-auto">We deliver professional-grade trading tools with unmatched quality and support</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-slate-800 p-8 rounded-2xl text-center hover:bg-slate-700 transition">
+                    <div class="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-shield-alt text-3xl text-blue-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Secure & Tested</h3>
+                    <p class="text-slate-400">All products are extensively backtested and forward tested before release</p>
+                </div>
+                <div class="bg-slate-800 p-8 rounded-2xl text-center hover:bg-slate-700 transition">
+                    <div class="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-sync-alt text-3xl text-green-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Lifetime Updates</h3>
+                    <p class="text-slate-400">Free lifetime updates to keep your tools optimized for current markets</p>
+                </div>
+                <div class="bg-slate-800 p-8 rounded-2xl text-center hover:bg-slate-700 transition">
+                    <div class="w-16 h-16 bg-yellow-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-headset text-3xl text-yellow-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">24/7 Support</h3>
+                    <p class="text-slate-400">Dedicated support team ready to help you anytime via chat or email</p>
+                </div>
+                <div class="bg-slate-800 p-8 rounded-2xl text-center hover:bg-slate-700 transition">
+                    <div class="w-16 h-16 bg-purple-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-undo text-3xl text-purple-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">30-Day Guarantee</h3>
+                    <p class="text-slate-400">Not satisfied? Get a full refund within 30 days, no questions asked</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Bundle <span class="text-blue-500">Packages</span></h2>
+                <p class="text-slate-400 text-lg max-w-2xl mx-auto">Save big with our exclusive bundle deals</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Starter Pack -->
+                <div class="bg-slate-800 rounded-2xl p-8 border border-slate-700 hover:border-blue-500 transition">
+                    <div class="text-center mb-8">
+                        <h3 class="text-xl font-bold mb-2">Starter Pack</h3>
+                        <p class="text-slate-400 mb-4">Perfect for beginners</p>
+                        <div class="text-4xl font-bold">$149<span class="text-lg text-slate-400">/one-time</span></div>
+                        <p class="text-sm text-green-400 mt-2">Save $100</p>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>1 Expert Advisor</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>2 Indicators</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>Email Support</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>Setup Guide</li>
+                        <li class="flex items-center text-slate-500"><i class="fas fa-times text-slate-600 mr-3"></i>VIP Telegram Group</li>
+                    </ul>
+                    <button onclick="addToCart('Starter Pack Bundle', 149)" class="w-full border border-blue-500 text-blue-400 hover:bg-blue-500 hover:text-white py-3 rounded-lg transition">
+                        Get Started
+                    </button>
+                </div>
+
+                <!-- Pro Pack -->
+                <div class="bg-gradient-to-b from-blue-900 to-slate-800 rounded-2xl p-8 border-2 border-blue-500 relative transform scale-105">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-blue-500 text-white text-sm font-bold px-4 py-1 rounded-full">MOST POPULAR</span>
+                    </div>
+                    <div class="text-center mb-8">
+                        <h3 class="text-xl font-bold mb-2">Pro Pack</h3>
+                        <p class="text-slate-400 mb-4">Best value for traders</p>
+                        <div class="text-4xl font-bold">$399<span class="text-lg text-slate-400">/one-time</span></div>
+                        <p class="text-sm text-green-400 mt-2">Save $400</p>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>3 Expert Advisors</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>5 Indicators</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>Priority Support</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>Video Tutorials</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-400 mr-3"></i>VIP Telegram Group</li>
+                    </ul>
+                    <button onclick="addToCart('Pro Pack Bundle', 399)" class="w-full bg-blue-600 hover:bg-blue-700 py-3 rounded-lg transition font-semibold">
+                        Get Pro Pack
+                    </button>
+                </div>
+
+                <!-- Ultimate Pack -->
+                <div class="bg-slate-800 rounded-2xl p-8 border border-slate-700 hover:border-yellow-500 transition">
+                    <div class="text-center mb-8">
+                        <h3 class="text-xl font-bold mb-2">Ultimate Pack</h3>
+                        <p class="text-slate-400 mb-4">For serious traders</p>
+                        <div class="text-4xl font-bold gold-gradient">$799<span class="text-lg text-slate-400">/one-time</span></div>
+                        <p class="text-sm text-green-400 mt-2">Save $1000+</p>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center"><i class="fas fa-check text-yellow-400 mr-3"></i>ALL Expert Advisors</li>
+                        <li class="flex items-center"><i class="fas fa-check text-yellow-400 mr-3"></i>ALL Indicators</li>
+                        <li class="flex items-center"><i class="fas fa-check text-yellow-400 mr-3"></i>1-on-1 Setup Call</li>
+                        <li class="flex items-center"><i class="fas fa-check text-yellow-400 mr-3"></i>Future Products Free</li>
+                        <li class="flex items-center"><i class="fas fa-check text-yellow-400 mr-3"></i>VIP Telegram + Discord</li>
+                    </ul>
+                    <button onclick="addToCart('Ultimate Pack Bundle', 799)" class="w-full border border-yellow-500 text-yellow-400 hover:bg-yellow-500 hover:text-black py-3 rounded-lg transition">
+                        Go Ultimate
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-20 bg-slate-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">What Our <span class="text-blue-500">Traders Say</span></h2>
+                <p class="text-slate-400 text-lg max-w-2xl mx-auto">Real results from real traders using our tools</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-slate-800 p-8 rounded-2xl">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-slate-300 mb-6">"The Gold Scalper EA has completely changed my trading. Made back my investment in the first week! The support team is also incredibly helpful."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center font-bold">MJ</div>
+                        <div>
+                            <div class="font-semibold">Michael Johnson</div>
+                            <div class="text-sm text-slate-400">Forex Trader, USA</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-800 p-8 rounded-2xl">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-slate-300 mb-6">"The Smart Money Concepts indicator is incredibly accurate. It's like having institutional-level analysis on my charts. Worth every penny!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center font-bold">SK</div>
+                        <div>
+                            <div class="font-semibold">Sarah Kim</div>
+                            <div class="text-sm text-slate-400">Day Trader, UK</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-800 p-8 rounded-2xl">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-slate-300 mb-6">"I bought the Ultimate Pack and it was the best decision. The AI Neural Trader EA runs 24/7 and I've seen consistent profits for 6 months straight."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center font-bold">AR</div>
+                        <div>
+                            <div class="font-semibold">Ahmed Rahman</div>
+                            <div class="text-sm text-slate-400">Full-time Trader, UAE</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 bg-slate-900">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Frequently Asked <span class="text-blue-500">Questions</span></h2>
+            </div>
+            <div class="space-y-4">
+                <div class="faq-item bg-slate-800 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-6 text-left">
+                        <span class="font-semibold">How do I install the EA/Indicator?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6 text-slate-400">
+                        After purchase, you'll receive a download link and detailed installation guide. Simply copy the files to your MT4/MT5 data folder and restart your platform. We also provide video tutorials and 1-on-1 support if needed.
+                    </div>
+                </div>
+                <div class="faq-item bg-slate-800 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-6 text-left">
+                        <span class="font-semibold">Do I need a VPS to run the EA?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6 text-slate-400">
+                        For optimal performance, we recommend using a VPS so the EA can run 24/7. However, you can also run it on your computer if you keep it on during trading hours.
+                    </div>
+                </div>
+                <div class="faq-item bg-slate-800 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-6 text-left">
+                        <span class="font-semibold">What broker do you recommend?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6 text-slate-400">
+                        Our tools work with any MT4/MT5 broker. We recommend brokers with low spreads and fast execution like IC Markets, Pepperstone, or XM for best results.
+                    </div>
+                </div>
+                <div class="faq-item bg-slate-800 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-6 text-left">
+                        <span class="font-semibold">Is there a refund policy?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6 text-slate-400">
+                        Yes! We offer a 30-day money-back guarantee. If you're not satisfied with your purchase for any reason, contact us within 30 days for a full refund.
+                    </div>
+                </div>
+                <div class="faq-item bg-slate-800 rounded-xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-6 text-left">
+                        <span class="font-semibold">How many accounts can I use the product on?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6 text-slate-400">
+                        Each license allows activation on 1 live account and 2 demo accounts. If you need more licenses, contact us for a discounted rate.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-slate-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">Get in <span class="text-blue-500">Touch</span></h2>
+                    <p class="text-slate-400 mb-8">Have questions? We're here to help! Reach out to us anytime.</p>
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-blue-500/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-envelope text-blue-500"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-slate-400">Email Us</div>
+                                <div class="font-semibold">support@tradeprotools.com</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-green-500/20 rounded-full flex items-center justify-center">
+                                <i class="fab fa-whatsapp text-green-500"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-slate-400">WhatsApp</div>
+                                <div class="font-semibold">+1 (555) 123-4567</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-purple-500/20 rounded-full flex items-center justify-center">
+                                <i class="fab fa-telegram text-purple-500"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-slate-400">Telegram</div>
+                                <div class="font-semibold">@TradeProTools</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 mt-8">
+                        <a href="#" class="w-10 h-10 bg-slate-700 hover:bg-blue-600 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-700 hover:bg-pink-600 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-700 hover:bg-blue-400 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-700 hover:bg-red-600 rounded-full flex items-center justify-center transition">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <form id="contact-form" class="bg-slate-800 p-8 rounded-2xl">
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium mb-2">Your Name</label>
+                            <input type="text" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:border-blue-500 focus:outline-none" placeholder="John Doe" required>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium mb-2">Email Address</label>
+                            <input type="email" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:border-blue-500 focus:outline-none" placeholder="john@example.com" required>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium mb-2">Subject</label>
+                            <select class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:border-blue-500 focus:outline-none">
+                                <option>General Inquiry</option>
+                                <option>Product Question</option>
+                                <option>Technical Support</option>
+                                <option>Refund Request</option>
+                                <option>Partnership</option>
+                            </select>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium mb-2">Message</label>
+                            <textarea class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-3 focus:border-blue-500 focus:outline-none h-32" placeholder="Your message..." required></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 py-3 rounded-lg font-semibold transition">
+                            <i class="fas fa-paper-plane mr-2"></i>Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 border-t border-slate-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-chart-line text-blue-500 text-2xl"></i>
+                        <span class="text-xl font-bold">Trade<span class="text-blue-500">Pro</span> Tools</span>
+                    </div>
+                    <p class="text-slate-400 text-sm">Premium trading tools for serious traders. Automate your trading with our professional EAs and indicators.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a href="#products" class="hover:text-blue-400 transition">Products</a></li>
+                        <li><a href="#pricing" class="hover:text-blue-400 transition">Pricing</a></li>
+                        <li><a href="#testimonials" class="hover:text-blue-400 transition">Reviews</a></li>
+                        <li><a href="#faq" class="hover:text-blue-400 transition">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a href="#" class="hover:text-blue-400 transition">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition">Refund Policy</a></li>
+                        <li><a href="#" class="hover:text-blue-400 transition">Risk Disclaimer</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Newsletter</h4>
+                    <p class="text-slate-400 text-sm mb-4">Subscribe for updates and trading tips</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="flex-1 bg-slate-800 border border-slate-700 rounded-l-lg px-4 py-2 focus:outline-none focus:border-blue-500">
+                        <button class="bg-blue-600 hover:bg-blue-700 px-4 rounded-r-lg transition">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-slate-400 text-sm">© 2024 TradePro Tools. All rights reserved.</p>
+                <div class="flex items-center gap-4 mt-4 md:mt-0">
+                    <img src="https://img.icons8.com/color/48/visa.png" alt="Visa" class="h-8">
+                    <img src="https://img.icons8.com/color/48/mastercard.png" alt="Mastercard" class="h-8">
+                    <img src="https://img.icons8.com/color/48/paypal.png" alt="PayPal" class="h-8">
+                    <img src="https://img.icons8.com/color/48/bitcoin.png" alt="Bitcoin" class="h-8">
+                </div>
+            </div>
+            <div class="mt-8 p-4 bg-slate-800/50 rounded-lg text-center text-sm text-slate-400">
+                <strong>Risk Disclaimer:</strong> Trading forex and CFDs involves significant risk and can result in the loss of your invested capital. Past performance is not indicative of future results. Please trade responsibly.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/70" onclick="closeCart()"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-slate-800 shadow-2xl transform transition-transform">
+            <div class="p-6 h-full flex flex-col">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-xl font-bold"><i class="fas fa-shopping-cart mr-2"></i>Your Cart</h3>
+                    <button onclick="closeCart()" class="text-slate-400 hover:text-white">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div id="cart-items" class="flex-1 overflow-y-auto space-y-4">
+                    <!-- Cart items will be inserted here -->
+                </div>
+                <div class="border-t border-slate-700 pt-4 mt-4">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-lg">Total:</span>
+                        <span id="cart-total" class="text-2xl font-bold text-green-400">$0</span>
+                    </div>
+                    <button onclick="checkout()" class="w-full bg-green-600 hover:bg-green-700 py-3 rounded-lg font-semibold transition">
+                        <i class="fas fa-lock mr-2"></i>Secure Checkout
+                    </button>
+                    <p class="text-center text-slate-400 text-sm mt-2">
+                        <i class="fas fa-shield-alt mr-1"></i>SSL Encrypted Payment
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <i class="fas fa-check-circle mr-2"></i><span id="toast-message">Item added to cart!</span>
+    </div>
+
+    <script>
+        // Cart functionality
+        let cart = [];
+
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                showToast('Item already in cart!');
+                return;
+            }
+            cart.push({ name, price });
+            updateCart();
+            showToast(`${name} added to cart!`);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartCount = document.getElementById('cart-count');
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            
+            cartCount.textContent = cart.length;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="text-center text-slate-400 py-8"><i class="fas fa-shopping-cart text-4xl mb-4"></i><p>Your cart is empty</p></div>';
+            } else {
+                cartItems.innerHTML = cart.map((item, index) => `
+                    <div class="bg-slate-700 p-4 rounded-lg flex items-center justify-between">
+                        <div>
+                            <div class="font-semibold">${item.name}</div>
+                            <div class="text-green-400">$${item.price}</div>
+                        </div>
+                        <button onclick="removeFromCart(${index})" class="text-red-400 hover:text-red-300">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+            
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            cartTotal.textContent = `$${total}`;
+        }
+
+        function openCart() {
+            document.getElementById('cart-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            document.getElementById('cart-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                showToast('Your cart is empty!');
+                return;
+            }
+            alert('Redirecting to secure checkout...\n\nIn a real implementation, this would connect to a payment processor like Stripe or PayPal.');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            toastMessage.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Mobile menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Product filter
+        function filterProducts(type) {
+            const products = document.querySelectorAll('.product-card');
+            const tabs = document.querySelectorAll('.product-tab');
+            
+            tabs.forEach(tab => {
+                tab.classList.remove('bg-blue-600');
+                if (tab.dataset.tab === type) {
+                    tab.classList.add('bg-blue-600');
+                }
+            });
+            
+            products.forEach(product => {
+                if (type === 'all' || product.dataset.type === type) {
+                    product.style.display = 'block';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        }
+
+        // Initialize active tab
+        document.querySelector('.product-tab[data-tab="all"]').classList.add('bg-blue-600');
+
+        // FAQ toggle
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // Contact form
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showToast('Message sent successfully!');
+            this.reset();
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Close mobile menu if open
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+
+        // Initialize cart display
+        updateCart();
+    </script>
+</body>
+</html>
